@@ -1,16 +1,16 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --color-ivory:      #FFFFFF;
-  --color-beige:      #F5F5F5;
-  --color-charcoal:   #000000;
-  --color-warm-grey:  #555555;
-  --color-bronze:     #000000;
-  --color-border:     #E0E0E0;
-
-  /* Apple SF Pro font stack */
-  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-  --font-sans:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+@layer base {
+  :root {
+    --color-ivory: #FFFFFF;
+    --color-beige: #F5F5F5;
+    --color-charcoal: #000000;
+    --color-warm-grey: #555555;
+    --color-bronze: #000000;
+    --color-border: #E0E0E0;
+  }
 }
 
 *, *::before, *::after { 
