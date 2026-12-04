@@ -106,24 +106,24 @@ const HeroSection = ({ onNavigate }) => {
         <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(20,18,15,0.62) 0%, rgba(20,18,15,0.28) 55%, rgba(20,18,15,0.08) 100%)' }} />
 
         {/* Content */}
-        <div className="relative z-10 h-full flex items-center">
-          <div className="max-w-screen-xl mx-auto px-6 md:px-10 lg:px-16 w-full">
+        <div className="relative z-10 h-full flex items-center pt-16 sm:pt-0">
+          <div className="max-w-screen-xl mx-auto px-5 sm:px-6 md:px-10 lg:px-16 w-full">
             <div className="max-w-2xl">
-              <p className="text-white/70 text-[11px] tracking-[0.32em] uppercase font-sans mb-6">
+              <p className="text-white/70 text-[10px] sm:text-[11px] tracking-[0.28em] sm:tracking-[0.32em] uppercase font-sans mb-4 sm:mb-6">
                 Exceptional Comfort. Timeless Design.
               </p>
-              <h1 className="font-serif text-white leading-[1.05] mb-7"
-                  style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3rem)' }}>
+              <h1 className="font-serif text-white leading-[1.05] mb-5 sm:mb-7"
+                  style={{ fontSize: 'clamp(1.5rem, 3.5vw, 3rem)' }}>
                 Sleep Better.<br />Live Beautifully.
               </h1>
-              <p className="text-white/80 font-sans font-light text-[13px] leading-relaxed mb-10 max-w-lg">
+              <p className="text-white/80 font-sans font-light text-[12px] sm:text-[13px] leading-relaxed mb-8 sm:mb-10 max-w-lg">
                 Discover thoughtfully crafted beds designed to transform your bedroom into a sanctuary of comfort and elegance.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <button onClick={() => onNavigate('collections')} className="bg-white text-[#252522] text-[10px] tracking-[0.2em] uppercase font-sans px-7 py-3.5 hover:bg-[#F8F6F1] transition-colors font-medium whitespace-nowrap">
+              <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                <button onClick={() => onNavigate('collections')} className="bg-white text-[#252522] text-[9px] sm:text-[10px] tracking-[0.18em] uppercase font-sans px-4 sm:px-7 py-3 sm:py-3.5 hover:bg-[#F8F6F1] transition-colors font-medium text-center sm:whitespace-nowrap">
                   Explore Our Collection
                 </button>
-                <button onClick={() => onNavigate('about')} className="border border-white/70 text-white text-[10px] tracking-[0.2em] uppercase font-sans px-7 py-3.5 hover:bg-white/10 transition-colors font-medium whitespace-nowrap">
+                <button onClick={() => onNavigate('about')} className="border border-white/70 text-white text-[9px] sm:text-[10px] tracking-[0.18em] uppercase font-sans px-4 sm:px-7 py-3 sm:py-3.5 hover:bg-white/10 transition-colors font-medium text-center sm:whitespace-nowrap">
                   Discover Our Craftsmanship
                 </button>
               </div>
