@@ -1,23 +1,41 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { Pool } from 'pg';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 dotenv.config();
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const dataDir = path.join(__dirname, '..', 'data');
+const productsFile = path.join(dataDir, 'products.json');
+const settingsFile = path.join(dataDir, 'settings.json');
+
+// Ensure data directory exists
+if (!fs.existsSync(dataDir)) {
+  fs.mkdirSync(dataDir, { recursive: true });
+}
+
+// Initialize data files
+const initDataFiles = () => {
+  if (!fs.existsSync(productsFile)) {
+    fs.writeFileSync(productsFile, JSON.stringify([], null, 2));
+  }
+  if (!fs.existsSync(settingsFile)) {
+    const defaultSettings = {
+      brandName: 'MODO',
+      heroHeading: 'Sleep Better.\\nLive Beautifully.',
+      colorAccent: '#A58A65',
+    };
+    fs.writeFileSync(settingsFile, JSON.stringify(defaultSettings, null, 2));
+  }
+};
+
+initDataFiles();
+
 const app = express();
-const PORT = process.env.PORT || 5000;
-
-// Database connection pool
-const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 5432,
-  database: process.env.DB_NAME || 'atelier_sommeil',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'password',
-});
-
-pool.on('error', (err) => console.error('Unexpected connection error:', err));
+const PORT = process.env.PORT || 3000;  // Changed from 5000 to 3000 (less likely to conflict)
 
 // Middleware
 app.use(cors({
@@ -27,61 +45,106 @@ app.use(cors({
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
+// Helper functions
+const readProducts = () => {
+  const data = fs.readFileSync(productsFile, 'utf-8');
+  return JSON.parse(data || '[]');
+};
+
+const writeProducts = (products) => {
+  fs.writeFileSync(productsFile, JSON.stringify(products, null, 2));
+};
+
+const readSettings = () => {
+  const data = fs.readFileSync(settingsFile, 'utf-8');
+  return JSON.parse(data || '{}');
+};
+
+const writeSettings = (settings) => {
+  fs.writeFileSync(settingsFile, JSON.stringify(settings, null, 2));
+};
+
 // Routes
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'OK', message: 'Backend is running' });
+  res.json({ status: 'OK', message: 'Backend is running', storage: 'JSON Files' });
 });
 
 // Products routes
-app.get('/api/products', async (req, res) => {
+app.get('/api/products', (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM products ORDER BY created_at DESC');
-    res.json(result.rows);
+    const products = readProducts();
+    res.json(products);
   } catch (err) {
     console.error('Error fetching products:', err);
     res.status(500).json({ error: 'Failed to fetch products' });
   }
 });
 
-app.post('/api/products', async (req, res) => {
+app.post('/api/products', (req, res) => {
   const { name, subtitle, tag, image, category, price } = req.body;
   try {
-    const result = await pool.query(
-      'INSERT INTO products (name, subtitle, tag, image, category, price) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *',
-      [name, subtitle, tag, image, category, price]
-    );
-    res.status(201).json(result.rows[0]);
+    const products = readProducts();
+    const newProduct = {
+      id: products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1,
+      name,
+      subtitle,
+      tag,
+      image,
+      category,
+      price,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    };
+    products.push(newProduct);
+    writeProducts(products);
+    res.status(201).json(newProduct);
   } catch (err) {
     console.error('Error creating product:', err);
     res.status(500).json({ error: 'Failed to create product' });
   }
 });
 
-app.put('/api/products/:id', async (req, res) => {
+app.put('/api/products/:id', (req, res) => {
   const { id } = req.params;
   const { name, subtitle, tag, image, category, price } = req.body;
   try {
-    const result = await pool.query(
-      'UPDATE products SET name=$1, subtitle=$2, tag=$3, image=$4, category=$5, price=$6, updated_at=NOW() WHERE id=$7 RETURNING *',
-      [name, subtitle, tag, image, category, price, id]
-    );
-    if (result.rows.length === 0) {
+    const products = readProducts();
+    const index = products.findIndex(p => p.id === parseInt(id));
+    
+    if (index === -1) {
       return res.status(404).json({ error: 'Product not found' });
     }
-    res.json(result.rows[0]);
+    
+    products[index] = {
+      ...products[index],
+      name,
+      subtitle,
+      tag,
+      image,
+      category,
+      price,
+      updated_at: new Date().toISOString(),
+    };
+    writeProducts(products);
+    res.json(products[index]);
   } catch (err) {
     console.error('Error updating product:', err);
     res.status(500).json({ error: 'Failed to update product' });
   }
 });
 
-app.delete('/api/products/:id', async (req, res) => {
+app.delete('/api/products/:id', (req, res) => {
   const { id } = req.params;
   try {
-    const result = await pool.query('DELETE FROM products WHERE id=$1 RETURNING id', [id]);
-    if (result.rows.length === 0) {
+    const products = readProducts();
+    const index = products.findIndex(p => p.id === parseInt(id));
+    
+    if (index === -1) {
       return res.status(404).json({ error: 'Product not found' });
     }
+    
+    products.splice(index, 1);
+    writeProducts(products);
     res.json({ message: 'Product deleted', id });
   } catch (err) {
     console.error('Error deleting product:', err);
@@ -90,13 +153,9 @@ app.delete('/api/products/:id', async (req, res) => {
 });
 
 // Settings routes
-app.get('/api/settings', async (req, res) => {
+app.get('/api/settings', (req, res) => {
   try {
-    const result = await pool.query('SELECT * FROM settings');
-    const settings = {};
-    result.rows.forEach(row => {
-      settings[row.key] = row.value;
-    });
+    const settings = readSettings();
     res.json(settings);
   } catch (err) {
     console.error('Error fetching settings:', err);
@@ -104,15 +163,12 @@ app.get('/api/settings', async (req, res) => {
   }
 });
 
-app.post('/api/settings', async (req, res) => {
-  const settings = req.body;
+app.post('/api/settings', (req, res) => {
+  const newSettings = req.body;
   try {
-    for (const [key, value] of Object.entries(settings)) {
-      await pool.query(
-        'INSERT INTO settings (key, value) VALUES ($1, $2) ON CONFLICT (key) DO UPDATE SET value=$2',
-        [key, typeof value === 'object' ? JSON.stringify(value) : value]
-      );
-    }
+    const settings = readSettings();
+    const updated = { ...settings, ...newSettings };
+    writeSettings(updated);
     res.json({ message: 'Settings saved' });
   } catch (err) {
     console.error('Error saving settings:', err);
@@ -129,7 +185,16 @@ app.use((err, req, res, next) => {
 // Start server
 app.listen(PORT, () => {
   console.log(`✓ Backend running on http://localhost:${PORT}`);
+  console.log(`✓ Storage: ${dataDir}`);
   console.log(`✓ CORS enabled for ${process.env.FRONTEND_URL || 'http://localhost:5173'}`);
+  console.log(`\nAPI Endpoints:`);
+  console.log(`  GET    /api/health`);
+  console.log(`  GET    /api/products`);
+  console.log(`  POST   /api/products`);
+  console.log(`  PUT    /api/products/:id`);
+  console.log(`  DELETE /api/products/:id`);
+  console.log(`  GET    /api/settings`);
+  console.log(`  POST   /api/settings`);
 });
 
 export default app;
