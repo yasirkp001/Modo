@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
-import { getSetting } from './AdminPanel';
 
 const products = [
   {
     id: 1,
-    name: getSetting('bed_1_name'),
-    subtitle: getSetting('bed_1_subtitle'),
-    tag: getSetting('bed_1_tag'),
+    name: 'Valbonne Upholstered Bed',
+    subtitle: 'Belgian linen, smoked oak',
+    tag: 'Bestseller',
     sizes: ['Double', 'Queen', 'King', 'Cal King'],
     rating: 4.9, reviews: 128,
-    image: getSetting('bed_1_image'),
+    image: '/Untitled Design (7).png',
     layers: [
       { name: 'Belgian linen upholstery', color: '#E8DFD0' },
       { name: 'High-density foam padding', color: '#D4C8B8' },
@@ -20,12 +19,12 @@ const products = [
   },
   {
     id: 2,
-    name: getSetting('bed_2_name'),
-    subtitle: getSetting('bed_2_subtitle'),
-    tag: getSetting('bed_2_tag'),
+    name: 'Lyon Oak Platform Bed',
+    subtitle: 'European white oak veneer',
+    tag: 'New Arrival',
     sizes: ['Single', 'Double', 'Queen', 'King'],
     rating: 4.8, reviews: 94,
-    image: getSetting('bed_2_image'),
+    image: '/Untitled Design (8).png',
     layers: [
       { name: 'European white oak veneer', color: '#D4B896' },
       { name: 'Solid oak frame', color: '#B89870' },
@@ -36,12 +35,12 @@ const products = [
   },
   {
     id: 3,
-    name: getSetting('bed_3_name'),
-    subtitle: getSetting('bed_3_subtitle'),
-    tag: getSetting('bed_3_tag'),
+    name: 'Monaco Storage Bed',
+    subtitle: 'Bouclé upholstery, hydraulic lift',
+    tag: 'Featured',
     sizes: ['Queen', 'King', 'Super King'],
     rating: 4.9, reviews: 76,
-    image: getSetting('bed_3_image'),
+    image: '/Untitled Design (9).png',
     layers: [
       { name: 'Sand bouclé upholstery', color: '#E0D8C8' },
       { name: 'Foam & wadding layer', color: '#C8C0B0' },

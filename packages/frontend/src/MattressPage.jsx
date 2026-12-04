@@ -1,38 +1,68 @@
 import React, { useState } from 'react';
-import { getSetting } from './AdminPanel';
 
-// Dynamically build mattresses from admin settings
-function buildMattresses() {
-  const mattresses = [];
-  for (let i = 1; i <= 10; i++) {
-    const name = getSetting(`mat_${i}_name`);
-    if (name) {  // Only add if mattress has a name
-      mattresses.push({
-        id: i,
-        name: name,
-        subtitle: getSetting(`mat_${i}_subtitle`) || '',
-        tag: getSetting(`mat_${i}_tag`) || null,
-        image: getSetting(`mat_${i}_image`) || '/Untitled Design (3).png',
-        phone: getSetting(`mat_${i}_phone`) || '',
-        firmness: 'Medium',
-        sizes: ['Single', 'Double', 'Queen', 'King'],
-        rating: 4.9,
-        reviews: 128,
-        features: ['Premium materials', 'Excellent support', 'Comfortable design'],
-        layers: [
-          { name: 'Top layer', color: '#B8D4D8' },
-          { name: 'Comfort foam', color: '#D4A5A0' },
-          { name: 'Support foam', color: '#7A9E7E' },
-          { name: 'Base layer', color: '#8FA882' },
-        ],
-        layerLabel: 'Premium Construction',
-      });
-    }
-  }
-  return mattresses;
-}
-
-const mattresses = buildMattresses();
+// Static mattress list
+const mattresses = [
+  {
+    id: 1,
+    name: 'Natural Latex Mattress',
+    subtitle: 'Organic cotton, 100% natural latex',
+    tag: 'Bestseller',
+    image: '/Untitled Design (10).png',
+    phone: '+91 98765 43210',
+    firmness: 'Medium',
+    sizes: ['Single', 'Double', 'Queen', 'King'],
+    rating: 4.9,
+    reviews: 156,
+    features: ['100% natural latex', 'Breathable organic cotton', 'Excellent motion isolation'],
+    layers: [
+      { name: 'Organic cotton cover', color: '#B8D4D8' },
+      { name: 'Natural latex comfort', color: '#D4A5A0' },
+      { name: 'Latex support core', color: '#7A9E7E' },
+      { name: 'Reinforced base', color: '#8FA882' },
+    ],
+    layerLabel: 'Natural Latex Construction',
+  },
+  {
+    id: 2,
+    name: 'Memory Foam Mattress',
+    subtitle: 'Pressure-relieving comfort foam',
+    tag: 'Featured',
+    image: '/Untitled Design (3).png',
+    phone: '+91 98765 43210',
+    firmness: 'Medium-Firm',
+    sizes: ['Double', 'Queen', 'King'],
+    rating: 4.8,
+    reviews: 103,
+    features: ['Pressure relief', 'Temperature regulation', 'Motion isolation'],
+    layers: [
+      { name: 'Cooling gel layer', color: '#A8C4D8' },
+      { name: 'Memory foam comfort', color: '#C4A5B0' },
+      { name: 'High-density support', color: '#6A8E8E' },
+      { name: 'Foam base', color: '#7FA872' },
+    ],
+    layerLabel: 'Memory Foam Construction',
+  },
+  {
+    id: 3,
+    name: 'Pocket Spring Mattress',
+    subtitle: 'Individual pocket coils, luxury quilting',
+    tag: 'Premium',
+    image: '/Untitled Design (4).png',
+    phone: '+91 98765 43210',
+    firmness: 'Firm',
+    sizes: ['Single', 'Double', 'Queen', 'King', 'Super King'],
+    rating: 4.9,
+    reviews: 89,
+    features: ['Individual pocket springs', 'Edge support', 'Luxury quilted top'],
+    layers: [
+      { name: 'Quilted comfort layer', color: '#D8C4B8' },
+      { name: 'Foam comfort layer', color: '#C4B5A0' },
+      { name: 'Pocket spring system', color: '#8A7E7E' },
+      { name: 'Base support layer', color: '#9FA882' },
+    ],
+    layerLabel: 'Pocket Spring Construction',
+  },
+];
 
 const firmnessList = ['All', 'Soft', 'Medium', 'Medium-Firm', 'Firm'];
 

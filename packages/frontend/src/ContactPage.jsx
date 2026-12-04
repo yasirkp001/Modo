@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { getSetting } from './AdminPanel';
 
 /* ─────────────────────────────────────────
    CONTACT HEADER
@@ -22,7 +21,7 @@ const ContactHeader = () => (
    CONTACT INFO CARDS
 ───────────────────────────────────────── */
 const ContactInfo = () => {
-  const wp = getSetting('whatsappNumber') || '919876543210';
+  const wp = '919876543210';
 
   return (
     <section className="bg-[#F8F6F1] px-6 md:px-10 lg:px-16 py-10">

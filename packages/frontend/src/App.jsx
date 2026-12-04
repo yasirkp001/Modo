@@ -11,7 +11,6 @@ import MattressPage from './MattressPage'
 import CollectionsPage from './CollectionsPage'
 import ContactPage from './ContactPage'
 import ProductDetail from './ProductDetail'
-import AdminPanel from './AdminPanel'
 
 function App() {
   const [page, setPage] = useState('home')

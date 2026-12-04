@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import AdminPanel from './AdminPanel';
 
 /* ── Full-width CTA banner ── */
 const CTABanner = () => (
@@ -26,7 +25,6 @@ const CTABanner = () => (
 /* ── Footer ── */
 const Footer = () => {
   const [email, setEmail] = useState('');
-  const [adminOpen, setAdminOpen] = useState(false);
 
   return (
     <footer className="bg-[#EDE7DE]">
@@ -111,18 +109,8 @@ const Footer = () => {
       <div className="border-t border-[#C8BFB4]">
         <div className="max-w-screen-xl mx-auto px-6 md:px-10 lg:px-16 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-[11px] text-[#77736C] font-sans font-light">© 2026 MODO Mattress. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <button
-              onClick={() => setAdminOpen(true)}
-              className="text-[10px] text-[#C8BFB4] hover:text-[#A58A65] font-sans transition-colors tracking-wide"
-              aria-label="Admin"
-            >
-              ⚙
-            </button>
-          </div>
         </div>
       </div>
-      {adminOpen && <AdminPanel onClose={() => setAdminOpen(false)} />}
     </footer>
   );
 };

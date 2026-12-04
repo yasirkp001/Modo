@@ -1,49 +1,82 @@
 import React, { useState, useMemo } from 'react';
-import { getSetting } from './AdminPanel';
 
-// Dynamically build products from admin settings
-function buildProducts() {
-  const products = [];
-  for (let i = 1; i <= 15; i++) {
-    const name = getSetting(`bed_${i}_name`);
-    if (name) {  // Only add if product has a name
-      products.push({
-        id: i,
-        name: name,
-        subtitle: getSetting(`bed_${i}_subtitle`) || '',
-        tag: getSetting(`bed_${i}_tag`) || null,
-        image: getSetting(`bed_${i}_image`) || '/Untitled Design.png',
-        phone: getSetting(`bed_${i}_phone`) || '',
-        category: 'Beds',
-        material: 'Premium',
-        color: 'Various',
-        storage: false,
-        sizes: ['Single', 'Double', 'Queen', 'King'],
-        rating: 4.9,
-        reviews: 128,
-        fromPrice: 2890,
-        layers: [
-          { name: 'Upholstery', color: '#E8DFD0' },
-          { name: 'Padding', color: '#D4C8B8' },
-          { name: 'Frame', color: '#B8A080' },
-          { name: 'Base', color: '#A08860' },
-        ],
-        layerLabel: 'Product Construction',
-      });
-    }
-  }
-  return products;
-}
+// Static product list - no dynamic admin settings
+const allProducts = [
+  {
+    id: 1,
+    name: 'Valbonne Upholstered Bed',
+    subtitle: 'Belgian linen, smoked oak',
+    tag: 'Bestseller',
+    image: '/Untitled Design (7).png',
+    phone: '+91 98765 43210',
+    category: 'Beds',
+    material: 'Linen',
+    color: 'Sand',
+    storage: false,
+    sizes: ['Double', 'Queen', 'King', 'Cal King'],
+    rating: 4.9,
+    reviews: 128,
+    fromPrice: 3890,
+    layers: [
+      { name: 'Belgian linen upholstery', color: '#E8DFD0' },
+      { name: 'High-density foam padding', color: '#D4C8B8' },
+      { name: 'Smoked oak frame', color: '#B8A080' },
+      { name: 'Slat base', color: '#A08860' },
+    ],
+    layerLabel: 'Valbonne Construction',
+  },
+  {
+    id: 2,
+    name: 'Lyon Oak Platform Bed',
+    subtitle: 'European white oak veneer',
+    tag: 'New Arrival',
+    image: '/Untitled Design (8).png',
+    phone: '+91 98765 43210',
+    category: 'Beds',
+    material: 'Oak',
+    color: 'Natural',
+    storage: false,
+    sizes: ['Single', 'Double', 'Queen', 'King'],
+    rating: 4.8,
+    reviews: 94,
+    fromPrice: 2890,
+    layers: [
+      { name: 'European white oak veneer', color: '#D4B896' },
+      { name: 'Solid oak frame', color: '#B89870' },
+      { name: 'Mortise & tenon joinery', color: '#A08050' },
+      { name: 'Hardwood slat base', color: '#887040' },
+    ],
+    layerLabel: 'Lyon Oak Construction',
+  },
+  {
+    id: 3,
+    name: 'Monaco Storage Bed',
+    subtitle: 'Bouclé upholstery, hydraulic lift',
+    tag: 'Featured',
+    image: '/Untitled Design (9).png',
+    phone: '+91 98765 43210',
+    category: 'Beds',
+    material: 'Bouclé',
+    color: 'Cream',
+    storage: true,
+    sizes: ['Queen', 'King', 'Super King'],
+    rating: 4.9,
+    reviews: 76,
+    fromPrice: 4290,
+    layers: [
+      { name: 'Sand bouclé upholstery', color: '#E0D8C8' },
+      { name: 'Foam & wadding layer', color: '#C8C0B0' },
+      { name: 'Steel hydraulic mechanism', color: '#A0A8B0' },
+      { name: 'Storage ottoman base', color: '#808890' },
+    ],
+    layerLabel: 'Monaco Storage Construction',
+  },
+];
 
-/* ─────────────────────────────────────────
-   DATA
-───────────────────────────────────────── */
-const allProducts = buildProducts();
-
-const CATEGORIES = ['All', 'Beds', 'Premium', 'Various'];
+const CATEGORIES = ['All', 'Beds'];
 const BED_SIZES  = ['All', 'Single', 'Double', 'Queen', 'King', 'Super King', 'Cal King'];
-const MATERIALS  = ['All', 'Premium', 'Linen', 'Oak', 'Bouclé', 'Velvet', 'Wool', 'Pine'];
-const COLORS     = ['All', 'Various', 'Sand', 'Natural', 'Sage', 'Ivory', 'Cream', 'Taupe', 'Charcoal'];
+const MATERIALS  = ['All', 'Linen', 'Oak', 'Bouclé', 'Velvet', 'Wool', 'Pine'];
+const COLORS     = ['All', 'Sand', 'Natural', 'Sage', 'Ivory', 'Cream', 'Taupe', 'Charcoal'];
 const SORT_OPTIONS = [
   { value: 'popular',    label: 'Most Popular' },
   { value: 'newest',     label: 'Newest' },

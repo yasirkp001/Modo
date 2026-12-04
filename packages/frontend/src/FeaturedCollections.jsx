@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { getSetting } from './AdminPanel';
 
 const collections = [
-  { id: 1, title: getSetting('col_1_title'), subtitle: getSetting('col_1_subtitle'), image: getSetting('col_1_image') },
-  { id: 2, title: getSetting('col_2_title'), subtitle: getSetting('col_2_subtitle'), image: getSetting('col_2_image') },
-  { id: 3, title: getSetting('col_3_title'), subtitle: getSetting('col_3_subtitle'), image: getSetting('col_3_image') },
-  { id: 4, title: getSetting('col_4_title'), subtitle: getSetting('col_4_subtitle'), image: getSetting('col_4_image') },
-  { id: 5, title: getSetting('col_5_title'), subtitle: getSetting('col_5_subtitle'), image: getSetting('col_5_image') },
-  { id: 6, title: getSetting('col_6_title'), subtitle: getSetting('col_6_subtitle'), image: getSetting('col_6_image') },
+  { id: 1, title: 'Upholstered Beds', subtitle: 'Soft luxury, structured form', image: '/Untitled Design (1).png' },
+  { id: 2, title: 'Wooden Beds', subtitle: 'Natural grain, timeless appeal', image: '/Untitled Design (2).png' },
+  { id: 3, title: 'Hydraulic Storage Beds', subtitle: 'Hidden storage, elevated design', image: '/Untitled Design (3).png' },
+  { id: 4, title: 'Natural Mattresses', subtitle: 'Breathable comfort, organic materials', image: '/Untitled Design (4).png' },
+  { id: 5, title: 'Bedroom Furniture', subtitle: 'Refined details, functional art', image: '/Untitled Design (5).png' },
+  { id: 6, title: 'Bespoke Collection', subtitle: 'Made to your vision', image: '/Untitled Design (6).png' },
 ];
 
 const CollectionCard = ({ item, onNavigate }) => {
