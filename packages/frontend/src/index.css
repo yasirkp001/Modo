@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory:      #FFFFFF;
+  --color-beige:      #F5F5F5;
+  --color-charcoal:   #000000;
+  --color-warm-grey:  #555555;
+  --color-bronze:     #000000;
+  --color-border:     #E0E0E0;
+
+  /* Apple SF Pro font stack */
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-sans:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { 
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #FFFFFF;
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.003em;
+  font-size: 15px;
+}
+
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+/* B&W color overrides — map every warm color to neutral */
+:root {
+  --bw-bg:          #FFFFFF;
+  --bw-bg-soft:     #F5F5F5;
+  --bw-bg-muted:    #EFEFEF;
+  --bw-dark:        #000000;
+  --bw-grey:        #555555;
+  --bw-grey-light:  #888888;
+  --bw-border:      #E0E0E0;
+  --bw-border-dark: #CCCCCC;
+  --bw-accent:      #000000;
+}
+
+/* Compact the existing type scale without changing layout spacing. */
+[class~="text-[12px]"] { font-size: 11px !important; }
+[class~="text-[13px]"] { font-size: 12px !important; }
+[class~="text-[14px]"] { font-size: 13px !important; }
+[class~="text-[15px]"] { font-size: 14px !important; }
+[class~="text-[16px]"] { font-size: 15px !important; }
+[class~="text-sm"] { font-size: 13px !important; }
+[class~="text-lg"] { font-size: 17px !important; }
+[class~="text-xl"] { font-size: 18px !important; }
+[class~="text-2xl"] { font-size: 22px !important; }
+[class~="text-3xl"] { font-size: 27px !important; }
+[class~="text-5xl"] { font-size: 43px !important; }
+
+/* Apple-style typography */
+.font-serif { 
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 3px;
+}
+
+/* ── Global B&W color replacements ── */
+/* Background sections */
+[style*="#F8F6F1"], [style*="#f8f6f1"] { background-color: #FFFFFF !important; }
+[style*="#EDE7DE"], [style*="#ede7de"] { background-color: #F5F5F5 !important; }
+[style*="#DDD8D0"], [style*="#ddd8d0"] { border-color: #E0E0E0 !important; }
+[style*="#E2DDD7"], [style*="#e2ddd7"] { border-color: #E0E0E0 !important; }
+[style*="#C8BFB4"], [style*="#c8bfb4"] { border-color: #CCCCCC !important; }
+
+/* Text colors */
+[style*="color: #A58A65"], [style*="color: rgb(165, 138, 101)"] { color: #000000 !important; }
+[style*="color: #77736C"], [style*="color: rgb(119, 115, 108)"] { color: #555555 !important; }
+[style*="color: #252522"], [style*="color: rgb(37, 37, 34)"]   { color: #000000 !important; }
+
+/* Tailwind class overrides */
+.bg-\[\#F8F6F1\] { background-color: #FFFFFF !important; }
+.bg-\[\#EDE7DE\] { background-color: #F5F5F5 !important; }
+.bg-\[\#252522\] { background-color: #000000 !important; }
+.bg-\[\#A58A65\] { background-color: #000000 !important; }
+.bg-\[\#DDD8D0\] { background-color: #E0E0E0 !important; }
+.bg-\[\#F0EDE8\] { background-color: #F5F5F5 !important; }
+.bg-\[\#FAFAF8\] { background-color: #FAFAFA !important; }
+.bg-\[\#faf9f7\] { background-color: #FAFAFA !important; }
+.bg-\[\#D9D2C8\] { background-color: #EEEEEE !important; }
+
+.text-\[\#A58A65\] { color: #000000 !important; }
+.text-\[\#77736C\] { color: #555555 !important; }
+.text-\[\#252522\] { color: #000000 !important; }
+.text-\[\#B0A99F\] { color: #999999 !important; }
+.text-\[\#C8BFB4\] { color: #BBBBBB !important; }
+.text-\[\#4a4845\] { color: #333333 !important; }
+
+.border-\[\#E2DDD7\] { border-color: #E0E0E0 !important; }
+.border-\[\#DDD8D0\] { border-color: #E0E0E0 !important; }
+.border-\[\#C8BFB4\] { border-color: #CCCCCC !important; }
+.border-\[\#A58A65\] { border-color: #000000 !important; }
+.border-\[\#252522\] { border-color: #000000 !important; }
+.border-\[\#F0EDE8\] { border-color: #EEEEEE !important; }
+
+.hover\:text-\[\#A58A65\]:hover { color: #555555 !important; }
+.hover\:bg-\[\#F0EDE8\]:hover  { background-color: #F0F0F0 !important; }
+.hover\:bg-\[\#F8F6F1\]:hover  { background-color: #F5F5F5 !important; }
+.hover\:bg-\[\#3a3a36\]:hover  { background-color: #333333 !important; }
+.hover\:text-\[\#252522\]:hover { color: #000000 !important; }
+
+/* Stars */
+svg[fill="#A58A65"] { fill: #000000; }
+svg[fill="#DDD8D0"] { fill: #DDDDDD; }

@@ -1,0 +1,16 @@
+{
+  "name": "atelier-sommeil",
+  "version": "1.0.0",
+  "description": "Atelier Sommeil - Full-stack e-commerce platform",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm -r run build",
+    "preview": "pnpm run -r preview",
+    "backend": "pnpm -C packages/backend dev",
+    "frontend": "pnpm -C packages/frontend dev"
+  },
+  "devDependencies": {
+    "pnpm": "^12.26.0"
+  }
+}
