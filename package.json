@@ -7,8 +7,5 @@
     "dev": "pnpm -C packages/frontend dev",
     "build": "pnpm -C packages/frontend build",
     "preview": "pnpm -C packages/frontend preview"
-  },
-  "devDependencies": {
-    "pnpm": "^12.26.0"
   }
 }
